@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Stronghold Triangulator</title>
+    <style>
+        /* Reset & Pengaturan Dasar */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: monospace, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #111;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Layer Background Gambar dengan Efek Blur */
+        .bg-image {
+            position: fixed;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            background-image: url('Minecraft-Complementary-Shaders-1.webp');
+            background-size: cover;
+            background-position: center;
+            filter: blur(6px) brightness(0.85);
+            z-index: -1;
+        }
+
+        /* Animasi Masuk Saat Halaman Dibuka */
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Kontainer Utama Kalkulator */
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border: 2px solid #000;
+            padding: 25px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            line-height: 1.6;
+            
+            /* Terapkan animasi masuk */
+            animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+
+        fieldset {
+            border: 1px solid #000;
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.6);
+        }
+
+        legend {
+            font-weight: bold;
+            padding: 0 6px;
+            background-color: #fff;
+            border: 1px solid #000;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .input-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 3px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #000;
+            font-family: monospace;
+            background-color: #fff;
+            transition: background-color 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            background-color: #f4f8ff;
+            border-width: 2px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #000;
+            color: #fff;
+            border: none;
+            font-family: monospace;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: #2b2b2b;
+        }
+
+        button:active {
+            transform: scale(0.99);
+        }
+
+        /* Animasi Muncul untuk Hasil */
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #result-box {
+            margin-top: 20px;
+            border: 2px solid #000;
+            padding: 15px;
+            background-color: #fff;
+            display: none;
+            animation: popIn 0.35s ease-out forwards;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eaeaea;
+        }
+
+        .error {
+            color: #d00000;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Responsif untuk layar HP kecil */
+        @media (max-width: 480px) {
+            .row {
+                flex-direction: column;
+            }
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Elemen Background Gambar Blur -->
+    <div class="bg-image"></div>
+
+    <!-- Kontainer Utama -->
+    <div class="container">
+        <h1>Stronghold Triangulator</h1>
+        <p>Masukkan koordinat (X, Z) dan sudut arah pandang (Facing / Yaw) dari 2 lemparan Eye of Ender.</p>
+
+        <fieldset>
+            <legend>Lemparan Pertama (Titik 1)</legend>
+            <div class="row">
+                <div class="input-group">
+                    <label for="x1">X1:</label>
+                    <input type="number" step="any" id="x1" placeholder="Contoh: 120">
+                </div>
+                <div class="input-group">
+                    <label for="z1">Z1:</label>
+                    <input type="number" step="any" id="z1" placeholder="Contoh: -340">
+                </div>
+                <div class="input-group">
+                    <label for="a1">Angle / Yaw 1:</label>
+                    <input type="number" step="any" id="a1" placeholder="Contoh: -45.2">
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Lemparan Kedua (Titik 2)</legend>
+            <div class="row">
+                <div class="input-group">
+                    <label for="x2">X2:</label>
+                    <input type="number" step="any" id="x2" placeholder="Contoh: 210">
+                </div>
+                <div class="input-group">
+                    <label for="z2">Z2:</label>
+                    <input type="number" step="any" id="z2" placeholder="Contoh: -310">
+                </div>
+                <div class="input-group">
+                    <label for="a2">Angle / Yaw 2:</label>
+                    <input type="number" step="any" id="a2" placeholder="Contoh: -62.8">
+                </div>
+            </div>
+        </fieldset>
+
+        <button onclick="calculateStronghold()">HITUNG LOKASI</button>
+
+        <div id="error-msg" class="error"></div>
+
+        <div id="result-box">
+            <strong>Hasil Estimasi Lokasi Stronghold:</strong>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dimensi</th>
+                        <th>Koordinat X</th>
+                        <th>Koordinat Z</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Overworld</strong></td>
+                        <td id="ow-x">-</td>
+                        <td id="ow-z">-</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nether (÷8)</strong></td>
+                        <td id="nether-x">-</td>
+                        <td id="nether-z">-</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-bottom: 0; margin-top: 12px;">
+                <strong>Jarak dari Titik 2 (Overworld):</strong> <span id="distance-val">-</span> blok
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function calculateStronghold() {
+            const errorEl = document.getElementById('error-msg');
+            const resultBox = document.getElementById('result-box');
+            errorEl.textContent = '';
+            resultBox.style.display = 'none';
+
+            // Ambil nilai input
+            const x1 = parseFloat(document.getElementById('x1').value);
+            const z1 = parseFloat(document.getElementById('z1').value);
+            const a1 = parseFloat(document.getElementById('a1').value);
+
+            const x2 = parseFloat(document.getElementById('x2').value);
+            const z2 = parseFloat(document.getElementById('z2').value);
+            const a2 = parseFloat(document.getElementById('a2').value);
+
+            if (isNaN(x1) || isNaN(z1) || isNaN(a1) || isNaN(x2) || isNaN(z2) || isNaN(a2)) {
+                errorEl.textContent = 'Harap isi semua kolom angka dengan benar.';
+                return;
+            }
+
+            // Konversi Yaw Minecraft ke Radian
+            const rad1 = a1 * (Math.PI / 180);
+            const rad2 = a2 * (Math.PI / 180);
+
+            // Vektor arah (dx, dz) untuk masing-masing lemparan
+            const dx1 = -Math.sin(rad1);
+            const dz1 = Math.cos(rad1);
+
+            const dx2 = -Math.sin(rad2);
+            const dz2 = Math.cos(rad2);
+
+            // Hitung determinan untuk mencari perpotongan 2 garis
+            const det = dx1 * dz2 - dz1 * dx2;
+
+            if (Math.abs(det) < 1e-6) {
+                errorEl.textContent = 'Garis sejajar! Sudut lemparan 1 dan 2 terlalu mirip. Coba bergeser lebih jauh ke samping.';
+                return;
+            }
+
+            // Parameter t untuk garis pertama
+            const t = ((x2 - x1) * dz2 - (z2 - z1) * dx2) / det;
+
+            // Pastikan perpotongan berada di depan arah lemparan
+            if (t < 0) {
+                errorEl.textContent = 'Perpotongan berada di belakang arah lemparan. Pastikan sudut (Yaw) sudah dicatat dengan benar.';
+                return;
+            }
+
+            // Koordinat Stronghold di Overworld
+            const strongX = x1 + t * dx1;
+            const strongZ = z1 + t * dz1;
+
+            // Koordinat di Nether (Overworld dibagi 8)
+            const netherX = strongX / 8;
+            const netherZ = strongZ / 8;
+
+            // Hitung jarak dari titik 2 menggunakan Pythagoras
+            const dist = Math.hypot(strongX - x2, strongZ - z2);
+
+            // Tampilkan hasil (dibulatkan ke bilangan bulat terdekat)
+            document.getElementById('ow-x').textContent = Math.round(strongX);
+            document.getElementById('ow-z').textContent = Math.round(strongZ);
+
+            document.getElementById('nether-x').textContent = Math.round(netherX);
+            document.getElementById('nether-z').textContent = Math.round(netherZ);
+
+            document.getElementById('distance-val').textContent = Math.round(dist);
+
+            // Memicu ulang animasi hasil setiap kali tombol ditekan
+            resultBox.style.animation = 'none';
+            resultBox.offsetHeight; /* trigger reflow */
+            resultBox.style.animation = null;
+            resultBox.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
+>
