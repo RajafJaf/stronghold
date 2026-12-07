@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minecraft Stronghold Triangulator</title>
+    <title>Minecraft Stronghold Triangulator (F3+C)</title>
     <style>
-        /* Reset & Pengaturan Dasar */
         * {
             box-sizing: border-box;
         }
@@ -23,7 +22,6 @@
             overflow-x: hidden;
         }
 
-        /* Layer Background Gambar dengan Efek Blur */
         .bg-image {
             position: fixed;
             top: -15px;
@@ -37,7 +35,6 @@
             z-index: -1;
         }
 
-        /* Animasi Masuk Saat Halaman Dibuka */
         @keyframes fadeSlideUp {
             0% {
                 opacity: 0;
@@ -49,23 +46,20 @@
             }
         }
 
-        /* Kontainer Utama Kalkulator */
         .container {
             width: 100%;
-            max-width: 600px;
-            background-color: rgba(255, 255, 255, 0.92);
+            max-width: 620px;
+            background-color: rgba(255, 255, 255, 0.93);
             backdrop-filter: blur(8px);
             border: 2px solid #000;
             padding: 25px 30px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
             line-height: 1.6;
-            
-            /* Terapkan animasi masuk */
             animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         h1 {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             border-bottom: 2px solid #000;
             padding-bottom: 5px;
             margin-top: 0;
@@ -85,36 +79,34 @@
             border: 1px solid #000;
         }
 
-        .row {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 5px;
-        }
-
-        .input-group {
-            flex: 1;
-        }
-
         label {
             display: block;
             font-size: 0.9rem;
-            margin-bottom: 3px;
+            margin-bottom: 5px;
             font-weight: bold;
         }
 
-        input {
+        input[type="text"] {
             width: 100%;
-            padding: 8px;
+            padding: 9px;
             border: 1px solid #000;
             font-family: monospace;
             background-color: #fff;
+            font-size: 0.85rem;
             transition: background-color 0.2s;
         }
 
-        input:focus {
+        input[type="text"]:focus {
             outline: none;
             background-color: #f4f8ff;
             border-width: 2px;
+        }
+
+        .hint {
+            font-size: 0.75rem;
+            color: #555;
+            margin-top: 3px;
+            margin-bottom: 0;
         }
 
         button {
@@ -138,7 +130,6 @@
             transform: scale(0.99);
         }
 
-        /* Animasi Muncul untuk Hasil */
         @keyframes popIn {
             from {
                 opacity: 0;
@@ -180,62 +171,28 @@
             font-weight: bold;
             margin-top: 10px;
         }
-
-        /* Responsif untuk layar HP kecil */
-        @media (max-width: 480px) {
-            .row {
-                flex-direction: column;
-            }
-            .container {
-                padding: 20px;
-            }
-        }
     </style>
 </head>
 <body>
 
-    <!-- Elemen Background Gambar Blur -->
     <div class="bg-image"></div>
 
-    <!-- Kontainer Utama -->
     <div class="container">
-        <h1>Stronghold Triangulator</h1>
-        <p>Masukkan koordinat (X, Z) dan sudut arah pandang (Facing / Yaw) dari 2 lemparan Eye of Ender.</p>
+        <h1>Stronghold Triangulator (F3 + C)</h1>
+        <p>Berdiri di titik lemparan, tekan <b>F3 + C</b> di game, lalu tempelkan (*paste*) hasilnya di bawah ini.</p>
 
         <fieldset>
-            <legend>Lemparan Pertama (Titik 1)</legend>
-            <div class="row">
-                <div class="input-group">
-                    <label for="x1">X1:</label>
-                    <input type="number" step="any" id="x1" placeholder="Contoh: 120">
-                </div>
-                <div class="input-group">
-                    <label for="z1">Z1:</label>
-                    <input type="number" step="any" id="z1" placeholder="Contoh: -340">
-                </div>
-                <div class="input-group">
-                    <label for="a1">Angle / Yaw 1:</label>
-                    <input type="number" step="any" id="a1" placeholder="Contoh: -45.2">
-                </div>
-            </div>
+            <legend>Titik Lemparan Pertama</legend>
+            <label for="f3c1">Paste F3 + C (Titik 1):</label>
+            <input type="text" id="f3c1" placeholder="/execute in minecraft:overworld run tp @s 120.5 64.0 -340.5 -45.2 12.0">
+            <p class="hint">Atau ketik manual koordinat X Z Yaw (Contoh: 120 -340 -45.2)</p>
         </fieldset>
 
         <fieldset>
-            <legend>Lemparan Kedua (Titik 2)</legend>
-            <div class="row">
-                <div class="input-group">
-                    <label for="x2">X2:</label>
-                    <input type="number" step="any" id="x2" placeholder="Contoh: 210">
-                </div>
-                <div class="input-group">
-                    <label for="z2">Z2:</label>
-                    <input type="number" step="any" id="z2" placeholder="Contoh: -310">
-                </div>
-                <div class="input-group">
-                    <label for="a2">Angle / Yaw 2:</label>
-                    <input type="number" step="any" id="a2" placeholder="Contoh: -62.8">
-                </div>
-            </div>
+            <legend>Titik Lemparan Kedua</legend>
+            <label for="f3c2">Paste F3 + C (Titik 2):</label>
+            <input type="text" id="f3c2" placeholder="/execute in minecraft:overworld run tp @s 210.5 64.0 -310.5 -62.8 5.0">
+            <p class="hint">Atau ketik manual koordinat X Z Yaw (Contoh: 210 -310 -62.8)</p>
         </fieldset>
 
         <button onclick="calculateStronghold()">HITUNG LOKASI</button>
@@ -272,66 +229,94 @@
     </div>
 
     <script>
+        // Fungsi pintar untuk mendeteksi apakah input dari F3+C atau ketik manual (X Z Yaw)
+        function parseInput(inputStr) {
+            inputStr = inputStr.trim();
+            if (!inputStr) return null;
+
+            // Cek jika format perintah F3+C Minecraft (/execute ... run tp @s X Y Z Yaw Pitch)
+            // Contoh regex untuk mengambil angka X, Z, dan Yaw (angka ke-3, ke-5, dan ke-6 setelah tp @s)
+            const f3cRegex = /\/execute.*run\s+tp\s+@s\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)/i;
+            const match = inputStr.match(f3cRegex);
+
+            if (match) {
+                return {
+                    x: parseFloat(match[1]),
+                    z: parseFloat(match[3]),
+                    yaw: parseFloat(match[4])
+                };
+            }
+
+            // Jika bukan F3+C, coba baca format spasi manual (misal: "120 -340 -45.2")
+            const parts = inputStr.split(/[\s,]+/);
+            if (parts.length >= 3) {
+                const x = parseFloat(parts[0]);
+                const z = parseFloat(parts[1]);
+                const yaw = parseFloat(parts[2]);
+                if (!isNaN(x) && !isNaN(z) && !isNaN(yaw)) {
+                    return { x, z, yaw };
+                }
+            }
+
+            return null;
+        }
+
         function calculateStronghold() {
             const errorEl = document.getElementById('error-msg');
             const resultBox = document.getElementById('result-box');
             errorEl.textContent = '';
             resultBox.style.display = 'none';
 
-            // Ambil nilai input
-            const x1 = parseFloat(document.getElementById('x1').value);
-            const z1 = parseFloat(document.getElementById('z1').value);
-            const a1 = parseFloat(document.getElementById('a1').value);
+            const raw1 = document.getElementById('f3c1').value;
+            const raw2 = document.getElementById('f3c2').value;
 
-            const x2 = parseFloat(document.getElementById('x2').value);
-            const z2 = parseFloat(document.getElementById('z2').value);
-            const a2 = parseFloat(document.getElementById('a2').value);
+            const p1 = parseInput(raw1);
+            const p2 = parseInput(raw2);
 
-            if (isNaN(x1) || isNaN(z1) || isNaN(a1) || isNaN(x2) || isNaN(z2) || isNaN(a2)) {
-                errorEl.textContent = 'Harap isi semua kolom angka dengan benar.';
+            if (!p1 || !p2) {
+                errorEl.textContent = 'Format input tidak valid! Pastikan Anda menempelkan hasil F3+C dengan benar atau format "X Z Yaw".';
                 return;
             }
+
+            const x1 = p1.x, z1 = p1.z, a1 = p1.yaw;
+            const x2 = p2.x, z2 = p2.z, a2 = p2.yaw;
 
             // Konversi Yaw Minecraft ke Radian
             const rad1 = a1 * (Math.PI / 180);
             const rad2 = a2 * (Math.PI / 180);
 
-            // Vektor arah (dx, dz) untuk masing-masing lemparan
+            // Vektor arah (dx, dz)
             const dx1 = -Math.sin(rad1);
             const dz1 = Math.cos(rad1);
 
             const dx2 = -Math.sin(rad2);
             const dz2 = Math.cos(rad2);
 
-            // Hitung determinan untuk mencari perpotongan 2 garis
+            // Determinan garis
             const det = dx1 * dz2 - dz1 * dx2;
 
             if (Math.abs(det) < 1e-6) {
-                errorEl.textContent = 'Garis sejajar! Sudut lemparan 1 dan 2 terlalu mirip. Coba bergeser lebih jauh ke samping.';
+                errorEl.textContent = 'Garis sejajar! Sudut lemparan 1 dan 2 terlalu mirip. Coba bergeser agak jauh ke samping.';
                 return;
             }
 
-            // Parameter t untuk garis pertama
             const t = ((x2 - x1) * dz2 - (z2 - z1) * dx2) / det;
 
-            // Pastikan perpotongan berada di depan arah lemparan
             if (t < 0) {
-                errorEl.textContent = 'Perpotongan berada di belakang arah lemparan. Pastikan sudut (Yaw) sudah dicatat dengan benar.';
+                errorEl.textContent = 'Perpotongan berada di belakang arah lemparan. Pastikan urutan titik dan arah lemparan sudah benar.';
                 return;
             }
 
-            // Koordinat Stronghold di Overworld
+            // Koordinat Stronghold Overworld & Nether
             const strongX = x1 + t * dx1;
             const strongZ = z1 + t * dz1;
 
-            // Koordinat di Nether (Overworld dibagi 8)
             const netherX = strongX / 8;
             const netherZ = strongZ / 8;
 
-            // Hitung jarak dari titik 2 menggunakan Pythagoras
             const dist = Math.hypot(strongX - x2, strongZ - z2);
 
-            // Tampilkan hasil (dibulatkan ke bilangan bulat terdekat)
+            // Tampilkan hasil
             document.getElementById('ow-x').textContent = Math.round(strongX);
             document.getElementById('ow-z').textContent = Math.round(strongZ);
 
@@ -340,14 +325,11 @@
 
             document.getElementById('distance-val').textContent = Math.round(dist);
 
-            // Memicu ulang animasi hasil setiap kali tombol ditekan
             resultBox.style.animation = 'none';
-            resultBox.offsetHeight; /* trigger reflow */
+            resultBox.offsetHeight; 
             resultBox.style.animation = null;
             resultBox.style.display = 'block';
         }
     </script>
-
 </body>
 </html>
->
